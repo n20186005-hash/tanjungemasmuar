@@ -1,3 +1,4 @@
+import { coastalRoute, coastalRouteId } from './coastal-route';
 import { images } from '../data/market';
 import type { Locale } from '../i18n/locales';
 import type { Faq } from './home';
@@ -24,7 +25,8 @@ export type TopicId =
   | 'tarikan'
   | NewTopicId1
   | NewTopicId2
-  | NearbyId;
+  | NearbyId
+  | typeof coastalRouteId;
 
 export const topicIds: TopicId[] = [
   'jeti',
@@ -34,6 +36,7 @@ export const topicIds: TopicId[] = [
   ...newTopicIds1,
   ...newTopicIds2,
   ...nearbyIds,
+  coastalRouteId,
 ];
 
 export const topicSlug: Record<TopicId, string> = {
@@ -41,6 +44,7 @@ export const topicSlug: Record<TopicId, string> = {
   dataran: 'dataran-tanjung-emas',
   makan: 'makan-muar',
   tarikan: 'tarikan-muar',
+  [coastalRouteId]: coastalRouteId,
   ...newTopicSlug1,
   ...newTopicSlug2,
   ...Object.fromEntries(nearbyIds.map((id) => [id, id])) as Record<NearbyId, string>,
@@ -60,6 +64,7 @@ export const topicImage: Partial<Record<TopicId, string>> = {
   ...newTopicImage1,
   ...newTopicImage2,
   ...nearbyImages,
+  [coastalRouteId]: nearbyImages['pantai-leka'],
 };
 
 export interface TopicBlock {
@@ -870,6 +875,7 @@ export const topics: Record<TopicId, Record<Locale, TopicContent>> = {
   },
   ...newTopics1,
   ...newTopics2,
+  [coastalRouteId]: coastalRoute,
   ...Object.fromEntries(nearbyIds.map((id) => [id, Object.fromEntries(
     (['ms', 'en', 'zh'] as const).map((locale) => [locale, nearbyContent(nearby[id], locale)]),
   )])) as Record<NearbyId, Record<Locale, TopicContent>>,

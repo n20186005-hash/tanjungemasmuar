@@ -18,6 +18,8 @@ interface Destination {
   arrival: Languages;
   photo?: string;
   operator?: string;
+  map?: string;
+  hoursSource?: string;
   hours?: Languages;
   fees?: Languages;
 }
@@ -33,7 +35,10 @@ const destinations = {
   'laman-bakau-parit-kassim': {
     name: words('Laman Bakau Parit Kassim', 'Parit Kassim Mangrove Park', '巴力卡欣红树林园'),
     address: 'XJ6C+RP, 84150 Parit Jawa, Johor',
-    source: johor,
+    source: 'https://visitjohor2026.my/listing/laman-bakau-parit-kassim/',
+    map: 'https://www.google.com/maps/dir/?api=1&destination=1.962043%2C102.6218247',
+    operator: 'Komuniti Bakau Parit Jawa',
+    hours: words('Hubungi +60 17-746 3880 untuk waktu akses laluan pada hari lawatan.', 'Call +60 17-746 3880 for boardwalk access times on the day of your visit.', '出发前可拨 +60 17-746 3880，询问当天的栈道通行时间。'),
     visit: words('Jejaki perubahan pemandangan daripada darat ke bakau. Gunakan laluan yang dibuka dan perhatikan keadaan papan laluan selepas hujan.', 'Watch the landscape change from dry land to mangroves. Follow open paths and check the boardwalk surface after rain.', '从陆地走向红树林，看潮间带的景观变化。走开放路段，雨后留意木栈道表面。'),
     arrival: words('Gunakan kod lokasi XJ6C+RP di Parit Jawa. Gabungkan dengan Pantai Leka jika meneruskan perjalanan di pesisir.', 'Use the XJ6C+RP pin in Parit Jawa. Pair it with Pantai Leka if continuing along the coast.', '导航至巴力爪哇的 XJ6C+RP。继续走海岸线时，可顺道前往勒卡海岸。'),
     photo: 'Tourism Johor',
@@ -41,9 +46,10 @@ const destinations = {
   'pantai-leka': {
     name: words('Pantai Leka', 'Pantai Leka', '勒卡海岸'),
     address: 'Jalan Jabbar, 84150 Parit Jawa, Johor',
-    source: tourism,
+    source: 'https://tourism.johor.gov.my/wp-content/uploads/2023/10/Travelguide-johorv3_finalprint_compressed-2.pdf#page=32',
+    map: 'https://www.google.com/maps/search/?api=1&query=1.95124%2C102.63496',
     visit: words('Datang untuk melihat landskap pesisir dan bot nelayan. Bawa teropong jika mahu melihat burung dari darat.', 'Come for coastal views and fishing boats. Bring binoculars if you want to look for birds from shore.', '这里适合看海岸景色和渔船。想在岸上观鸟，可以带上望远镜。'),
-    arrival: words('Ikut Jalan Jabbar di Parit Jawa dan gunakan pin Pantai Leka untuk menentukan tempat turun.', 'Follow Jalan Jabbar in Parit Jawa and use the Pantai Leka pin for your drop-off.', '沿巴力爪哇的 Jalan Jabbar 前往，以勒卡海岸的地图标记作为下车点。'),
+    arrival: words('Ikut Jalan Jabbar ke kawasan pesisir Pantai Leka di Parit Jawa. Gunakan pin pantai untuk menentukan tempat turun.', 'Follow Jalan Jabbar to the Pantai Leka waterfront in Parit Jawa. Use the beach pin for your drop-off.', '沿巴力爪哇的 Jalan Jabbar 开到海边，以勒卡海岸的坐标作为下车点。'),
     photo: 'Tourism Johor',
   },
   'bukit-kepong-emergency-gallery': {
@@ -59,16 +65,20 @@ const destinations = {
   },
   'makam-sultan-alauddin-pagoh': {
     name: words('Makam Sultan Alauddin Riayat Syah', 'Sultan Alauddin Riayat Syah’s Tomb', '苏丹阿拉乌丁墓'),
-    address: 'Pagoh, Muar, Johor',
+    address: 'Masjid Jamek Kampung Raja, Pagoh, Muar, Johor',
+    hours: words('Tanya pihak masjid tentang akses ke pekarangan dan elakkan waktu solat berjemaah.', 'Ask the mosque about access to its grounds and plan around congregational prayers.', '到访前向清真寺询问院内何时可进入，避开集体礼拜时段。'),
     photo: 'Penang Travel Tips',
-    source: council,
+    source: 'https://malaycivilization.com.my/items/show/135423',
     visit: words('Berhenti untuk memahami kaitan Pagoh dengan warisan Kesultanan Melaka. Jaga adat di kawasan makam.', 'Stop here to explore Pagoh’s connection with the Malacca Sultanate. Observe the etiquette of a burial site.', '这里是了解巴莪与马六甲苏丹王朝渊源的一站。进入陵墓区域时请遵守现场礼仪。'),
-    arrival: words('Pilih pin makam di Pagoh sebelum bertolak. Gunakan nama penuh sultan pada aplikasi peta.', 'Select the tomb in Pagoh before leaving. Use the sultan’s full name in your map app.', '出发前选定巴莪的陵墓标记，搜索时输入苏丹全名。'),
+    arrival: words('Masuk melalui pekarangan Masjid Jamek Kampung Raja dan ikut laluan yang dibenarkan ke makam.', 'Approach through the grounds of Masjid Jamek Kampung Raja and follow permitted access to the tomb.', '先到甘榜拉惹清真寺，再从院内沿允许通行的路线前往陵墓。'),
   },
   'nasuha-herbal-farm': {
     name: words('Ladang Herba Nasuha', 'Nasuha Herbal Farm', '纳苏哈香草农场'),
     address: 'Jalan Muar–Pagoh, Muar, Johor',
-    source: council,
+    source: 'https://pertanian.johor.gov.my/web/2025/04/lawatan-kerja-ke-syarikat-nasuha-herba-rempah-karya-sari-sdn-bhd/',
+    operator: 'Nasuha Herba & Rempah Karya Sari Sdn Bhd',
+    hours: words('Waze menyenaraikan 10:30–17:00 pada Rabu–Isnin. Hubungi +60 18-768 1000 untuk waktu dan tempahan aktiviti ladang.', 'Waze lists 10:30–17:00 Wednesday–Monday. Call +60 18-768 1000 to confirm hours and book farm activities.', 'Waze 列示周三至周一 10:30–17:00。参观农场或参加体验前，请致电 +60 18-768 1000 确认时间及预约。'),
+    hoursSource: 'https://www.waze.com/live-map/directions/my/johor-darul-tazim/muar/nasuha-herbs-and-spice-farm-%28restoran%2C-kilang-and-ladang-rempah-ratus-dan-herba%29?to=place.ChIJ-crMqiG50TERfflGeiMa_DU',
     visit: words('Jadikan ladang ini hentian bertema tumbuhan herba dan rempah. Hubungi ladang sebelum perjalanan jika anda mahu mengikuti lawatan atau aktiviti tertentu.', 'Make this a stop for herbs and spices. Contact the farm before travelling if you have a particular tour or activity in mind.', '把这里安排为香草与香料主题的一站。若想参加特定导览或活动，出发前先联系农场。'),
     arrival: words('Gunakan nama ladang ketika memandu di Jalan Muar–Pagoh dan cari laluan masuk yang dibuka kepada tetamu.', 'Use the farm name when driving along Jalan Muar–Pagoh and look for the visitor entrance.', '沿 Jalan Muar–Pagoh 驾车时使用农场全名导航，按现场标识寻找访客入口。'),
     photo: 'Tourism Johor',

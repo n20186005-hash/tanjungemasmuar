@@ -8,6 +8,7 @@ import { localePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 import { rich } from '../lib/seo';
 import { nearby, mapSearch, nearbyIds, nearbyPhotoSource, nearbyPhotoCredit, type NearbyId } from '../content/nearby';
+import { coastalRouteId, coastalStops, optionalCoastalStops } from '../content/coastal-route';
 import { existingPlaceDetails } from '../data/existing-places';
 
 interface Props {
@@ -19,7 +20,27 @@ const c = topics[topicId][locale];
 const t = ui[locale];
 const destination = Object.hasOwn(nearby, topicId) ? nearby[topicId as NearbyId] : undefined;
 const existing = existingPlaceDetails[topicId];
-const mapUrl = destination ? mapSearch(`${destination.name.ms}, ${destination.address}`) : existing?.map ?? links.maps;
+const isCoastalRoute = topicId === coastalRouteId;
+const getDestinationMap = (id: NearbyId) => {
+  const stop = nearby[id];
+  return stop.map ?? mapSearch(`${stop.name.ms}, ${stop.address}`);
+};
+const routeDirections = 'https://www.google.com/maps/dir/?' + new URLSearchParams({
+  api: '1',
+  origin: 'Tanjung Emas Muar, Johor',
+  destination: 'Masjid Jamek Kampung Raja, Pagoh, Johor',
+  waypoints: '1.962043,102.6218247|1.95124,102.63496|Sawah Padi Sungai Balang, Semerah',
+  travelmode: 'driving',
+});
+const mapUrl = isCoastalRoute ? routeDirections : destination
+  ? getDestinationMap(topicId as NearbyId) : existing?.map ?? links.maps;
+const showCoastalLink = coastalStops.some(({ id }) => id === topicId) ||
+  optionalCoastalStops.some((id) => id === topicId);
+const routeLabels = {
+  ms: { stops: 'Urutan hentian', extras: 'Hentian tambahan', minutes: 'minit', hoursSource: 'Sumber waktu' },
+  en: { stops: 'Stops in order', extras: 'Optional stops', minutes: 'minutes', hoursSource: 'Hours source' },
+  zh: { stops: '按顺序走这四站', extras: '可加游的地点', minutes: '分钟', hoursSource: '营业时间来源' },
+}[locale];
 const image = topicImage[topicId];
 const source = destination?.source ?? existing?.source;
 const details = {
@@ -72,7 +93,7 @@ const related = relatedIds.map((id) => ({
   </div>
 </section>
 
-{!destination && <VerifiedFacts locale={locale} />}
+{!destination && !isCoastalRoute && <VerifiedFacts locale={locale} />}
 {source && (
   <section class="verified-facts shell" aria-labelledby="local-details">
     <h2 id="local-details">{details.heading}</h2>
@@ -82,7 +103,36 @@ const related = relatedIds.map((id) => ({
     <div class="source-links">
       <a href={mapUrl} target="_blank" rel="noopener noreferrer">{t.heroCtaMap}</a>
       <a href={source} target="_blank" rel="noopener noreferrer">{details.source}</a>
+      {showCoastalLink && <a href={localePath(locale, coastalRouteId)}>{topics[coastalRouteId][locale].card.title}</a>}
+      {destination?.hoursSource && <a href={destination.hoursSource}>{routeLabels.hoursSource}</a>}
       {image && destination?.photo && <a href={nearbyPhotoSource(destination.photo)}>{nearbyPhotoCredit(destination.photo)}</a>}
+    </div>
+  </section>
+)}
+
+{isCoastalRoute && (
+  <section class="section section--tight" aria-labelledby="coastal-stops">
+    <div class="shell topic-blocks">
+      <article class="info-card topic-block">
+        <h2 id="coastal-stops">{routeLabels.stops}</h2>
+        <ol>
+          {coastalStops.map(({ id, minutes }) => (
+            <li>
+              <strong><a href={localePath(locale, id)}>{nearby[id].name[locale]}</a> · {minutes} {routeLabels.minutes}</strong>
+              <p>{nearby[id].arrival[locale]} <a href={getDestinationMap(id)}>{t.heroCtaMap}</a></p>
+            </li>
+          ))}
+        </ol>
+      </article>
+      <article class="info-card topic-block">
+        <a href={nearbyPhotoSource('Tourism Johor')}>Tourism Johor</a>
+        <h2>{routeLabels.extras}</h2>
+        <ul>
+          {optionalCoastalStops.map((id) => (
+            <li><a href={localePath(locale, id)}>{nearby[id].name[locale]}</a></li>
+          ))}
+        </ul>
+      </article>
     </div>
   </section>
 )}
