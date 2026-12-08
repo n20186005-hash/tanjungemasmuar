@@ -7,6 +7,8 @@ import type { Locale } from '../i18n/locales';
 import { localePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 import { rich } from '../lib/seo';
+import { nearby, mapSearch, nearbyIds, nearbyPhotoSource, nearbyPhotoCredit, type NearbyId } from '../content/nearby';
+import { existingPlaceDetails } from '../data/existing-places';
 
 interface Props {
   locale: Locale;
@@ -15,7 +17,22 @@ interface Props {
 const { locale, topicId } = Astro.props;
 const c = topics[topicId][locale];
 const t = ui[locale];
-const related = topicIds.filter((id) => id !== topicId).map((id) => ({
+const destination = Object.hasOwn(nearby, topicId) ? nearby[topicId as NearbyId] : undefined;
+const existing = existingPlaceDetails[topicId];
+const mapUrl = destination ? mapSearch(`${destination.name.ms}, ${destination.address}`) : existing?.map ?? links.maps;
+const image = topicImage[topicId];
+const source = destination?.source ?? existing?.source;
+const details = {
+  ms: { heading: 'Maklumat lawatan', source: 'Rujukan lokasi', operator: 'Pengurusan', directions: 'Arah perjalanan' },
+  en: { heading: 'Visitor information', source: 'Place reference', operator: 'Management', directions: 'Directions' },
+  zh: { heading: '参观信息', source: '地点资料', operator: '管理主体', directions: '交通与入口' },
+}[locale];
+const operator = destination?.operator ?? existing?.operator;
+const neighboringIds = nearbyIds.filter((id) => id !== topicId);
+const relatedIds = destination
+  ? [...neighboringIds.slice(0, 5), 'tarikan' as const]
+  : topicIds.filter((id) => id !== topicId);
+const related = relatedIds.map((id) => ({
   href: localePath(locale, topicSlug[id]),
   title: topics[id][locale].card.title,
   text: topics[id][locale].card.text,
@@ -24,9 +41,9 @@ const related = topicIds.filter((id) => id !== topicId).map((id) => ({
 ---
 
 <section class="topic-hero" aria-labelledby="topic-title">
-  <div class="topic-hero-media">
-    <img src={topicImage[topicId]} alt={c.card.title} width="2200" height="955" fetchpriority="high" />
-  </div>
+  {image && <div class="topic-hero-media">
+    <img src={image} alt={c.card.title} width="2200" height="955" fetchpriority="high" />
+  </div>}
   <div class="shell topic-hero-content">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href={localePath(locale)}>{t.breadcrumbHome}</a>
@@ -37,7 +54,7 @@ const related = topicIds.filter((id) => id !== topicId).map((id) => ({
     <h1 id="topic-title" class="display">{c.h1}</h1>
     <p class="hero-sub">{c.lead}</p>
     <div class="hero-actions">
-      <a class="btn btn--gold" href={links.maps} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--gold" href={mapUrl} target="_blank" rel="noopener noreferrer">
         {t.heroCtaMap}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s6-5 6-11a6 6 0 1 0-12 0c0 6 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></svg>
       </a>
@@ -55,7 +72,20 @@ const related = topicIds.filter((id) => id !== topicId).map((id) => ({
   </div>
 </section>
 
-<VerifiedFacts locale={locale} />
+{!destination && <VerifiedFacts locale={locale} />}
+{source && (
+  <section class="verified-facts shell" aria-labelledby="local-details">
+    <h2 id="local-details">{details.heading}</h2>
+    {operator && <p><strong>{details.operator}</strong> · {operator}</p>}
+    {existing?.arrival && <p><strong>{details.directions}</strong> · {existing.arrival[locale]}</p>}
+    {existing?.rating && <p>{existing.rating[locale]}</p>}
+    <div class="source-links">
+      <a href={mapUrl} target="_blank" rel="noopener noreferrer">{t.heroCtaMap}</a>
+      <a href={source} target="_blank" rel="noopener noreferrer">{details.source}</a>
+      {image && destination?.photo && <a href={nearbyPhotoSource(destination.photo)}>{nearbyPhotoCredit(destination.photo)}</a>}
+    </div>
+  </section>
+)}
 
 <section class="section section--tight" id="isi">
   <div class="shell topic-blocks">
@@ -94,7 +124,7 @@ const related = topicIds.filter((id) => id !== topicId).map((id) => ({
     <div class="topic-grid">
       {related.map((card) => (
         <a class="topic-card" href={card.href}>
-          <img src={card.image} alt="" loading="lazy" width="1200" height="700" />
+          {card.image && <img src={card.image} alt="" loading="lazy" width="1200" height="700" />}
           <div class="topic-card__body">
             <h3>{card.title}</h3>
             <p>{card.text}</p>

@@ -1,6 +1,7 @@
 import { images } from '../data/market';
 import type { Locale } from '../i18n/locales';
 import type { Faq } from './home';
+import { nearby, nearbyContent, nearbyIds, type NearbyId } from './nearby';
 import {
   newTopics1,
   newTopicIds1,
@@ -22,7 +23,8 @@ export type TopicId =
   | 'makan'
   | 'tarikan'
   | NewTopicId1
-  | NewTopicId2;
+  | NewTopicId2
+  | NearbyId;
 
 export const topicIds: TopicId[] = [
   'jeti',
@@ -31,6 +33,7 @@ export const topicIds: TopicId[] = [
   'tarikan',
   ...newTopicIds1,
   ...newTopicIds2,
+  ...nearbyIds,
 ];
 
 export const topicSlug: Record<TopicId, string> = {
@@ -40,15 +43,23 @@ export const topicSlug: Record<TopicId, string> = {
   tarikan: 'tarikan-muar',
   ...newTopicSlug1,
   ...newTopicSlug2,
+  ...Object.fromEntries(nearbyIds.map((id) => [id, id])) as Record<NearbyId, string>,
 };
 
-export const topicImage: Record<TopicId, string> = {
+const nearbyImageFiles = import.meta.glob('/public/images/nearby/*.webp');
+const nearbyImages = Object.fromEntries(nearbyIds.flatMap((id) => {
+  const path = `/images/nearby/${id}.webp`;
+  return Object.hasOwn(nearbyImageFiles, `/public${path}`) ? [[id, path]] : [];
+}));
+
+export const topicImage: Partial<Record<TopicId, string>> = {
   jeti: images.shore,
   dataran: images.promenade,
   makan: images.sunset,
   tarikan: images.hero,
   ...newTopicImage1,
   ...newTopicImage2,
+  ...nearbyImages,
 };
 
 export interface TopicBlock {
@@ -859,4 +870,7 @@ export const topics: Record<TopicId, Record<Locale, TopicContent>> = {
   },
   ...newTopics1,
   ...newTopics2,
+  ...Object.fromEntries(nearbyIds.map((id) => [id, Object.fromEntries(
+    (['ms', 'en', 'zh'] as const).map((locale) => [locale, nearbyContent(nearby[id], locale)]),
+  )])) as Record<NearbyId, Record<Locale, TopicContent>>,
 };

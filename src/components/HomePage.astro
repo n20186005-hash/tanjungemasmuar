@@ -3,6 +3,7 @@ import VerifiedFacts from './VerifiedFacts.astro';
 import { checks } from '../data/checks';
 import { foodSpots, images, links, mapEmbedUrl, photoCredit, place } from '../data/market';
 import { home } from '../content/home';
+import { nearbyIds } from '../content/nearby';
 import { topicIds, topicSlug, topics, topicImage } from '../content/topics';
 import type { Locale } from '../i18n/locales';
 import { localePath } from '../i18n/locales';
@@ -231,7 +232,11 @@ const credit = (caption: string) => `${caption} · ${t.photoPrefix} ${photoCredi
   <div class="shell">
     <span class="section-kicker">{c.nearby.kicker}</span>
     <h2 class="heading">{c.nearby.heading}</h2>
-    <p class="lead">{c.nearby.lead}</p>
+    <p class="lead">{c.nearby.lead} <a href="#tarikan-berdekatan">{{
+      ms: 'Lihat panduan tempat berdekatan',
+      en: 'Explore nearby place guides',
+      zh: '查看周边地点指南',
+    }[locale]}</a></p>
     <div class="nearby-grid">
       {c.nearby.cards.map((card) => (
         <article class="nearby-card"><span class="tag">{card.tag}</span><h3>{card.title}</h3><p>{card.text}</p></article>
@@ -246,8 +251,8 @@ const credit = (caption: string) => `${caption} · ${t.photoPrefix} ${photoCredi
     <h2 class="heading">{t.topicsHeading}</h2>
     <div class="topic-grid">
       {topicCards.map((card) => (
-        <a class="topic-card" href={card.href}>
-          <img src={card.image} alt="" loading="lazy" width="1200" height="700" />
+        <a class="topic-card" href={card.href} id={card.id === nearbyIds[0] ? 'tarikan-berdekatan' : undefined}>
+          {card.image && <img src={card.image} alt="" loading="lazy" width="1200" height="700" />}
           <div class="topic-card__body">
             <h3>{card.title}</h3>
             <p>{card.text}</p>
