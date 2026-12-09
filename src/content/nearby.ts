@@ -17,6 +17,7 @@ interface Destination {
   visit: Languages;
   arrival: Languages;
   photo?: string;
+  photoCaption?: Languages;
   operator?: string;
   map?: string;
   hoursSource?: string;
@@ -28,6 +29,7 @@ const destinations = {
   'tanjung-ketapang': {
     name: words('Taman Tanjung Ketapang', 'Tanjung Ketapang Park', '丹绒吉打邦公园'),
     address: 'Jalan Sultanah, Taman Sri Tanjung, 84000 Muar, Johor',
+    photo: 'Libur',
     source: council,
     visit: words('Taman pesisir ini sesuai untuk melihat pertemuan muara dan hutan bakau. Pilih laluan awam dan ambil gambar dari bahagian laluan yang kering.', 'Visit this coastal park for views where the estuary meets the mangroves. Stay on public paths and frame the shoreline from a dry section.', '到这座海岸公园看河口与红树林相接的景色。沿公共步道走，在干燥路段取景。'),
     arrival: words('Cari pin Taman Tanjung Ketapang di Jalan Sultanah sebelum meninggalkan Tanjung Emas.', 'Use the park pin on Jalan Sultanah before leaving Tanjung Emas.', '从黄金丹绒出发前，先定位 Jalan Sultanah 上的丹绒吉打邦公园。'),
@@ -253,15 +255,19 @@ const destinations = {
   },
   'kampung-sarang-buaya': {
     name: words("Homestay Kampung Sarang Buaya", "Sarang Buaya Village Homestay", "沙让布亚村民宿接待中心"),
-    address: "Kampung Sarang Buaya, Muar, Johor",
+    address: 'Sarang Buaya Homestay Centre, Pos 55, 83600 Semerah, Johor',
+    photo: 'Koperasi Homestay Sarang Buaya',
+    photoCaption: words('Foto kumpulan daripada koperasi homestay Sarang Buaya', 'Group photograph from the Sarang Buaya Homestay cooperative', '沙让布亚民宿合作社发布的活动合照'),
     source: 'https://www.malaysia.travel/explore/kampung-sarang-buaya',
     visit: words("Tanya hos kampung tentang program gamelan atau membuat dodol yang tersedia untuk pelawat.", "Ask the village hosts about gamelan or dodol-making sessions available to visitors.", "向村里的接待方查询可参加的甘美兰或椰糖糕制作活动。"),
     arrival: words("Hubungi hos untuk titik pertemuan sebelum masuk ke kawasan kampung.", "Contact your host for the meeting point before entering the village.", "进村前先向接待方确认集合地点。"),
   },
   'terminal-feri-muar': {
     name: words("Terminal Feri Muar", "Muar Ferry Terminal", "麻坡渡轮码头"),
-    address: "Bandar Maharani, Muar, Johor",
-    source: council,
+    address: 'Jalan Maharani, Pekan Muar, 84000 Muar, Johor',
+    photo: 'Bandar Maharani Ferry Terminal.JPG',
+    photoCaption: words('Bangunan terminal feri Bandar Maharani pada 2016', 'Bandar Maharani Ferry Terminal building in 2016', '2016 年拍摄的马哈拉尼渡轮客运大楼'),
+    source: 'https://www.marine.gov.my/jlm/admin/assets/uploads/images/contents/20231030112727-bca3c-senarai-jeti-penumpang-jlm-wilayah-utara.pdf#page=14',
     visit: words("Singgah jika perjalanan anda melibatkan feri. Semak pengendali dan dokumen perjalanan sebelum ke terminal.", "Use this stop if your trip involves a ferry. Check with the operator and review travel documents before going.", "搭渡轮时可使用这个客运码头。去码头前，向运营方核对班次和所需证件。"),
     arrival: words("Cari Terminal Feri Muar di pusat bandar dan minta kenderaan berhenti di pintu terminal.", "Search for Muar Ferry Terminal in the town centre and ask for drop-off at the terminal entrance.", "定位市区的麻坡渡轮码头，在客运站入口下车。"),
   },
@@ -297,6 +303,8 @@ export const nearbyIds = Object.keys(nearby) as NearbyId[];
 const photoSources: Record<string, string> = {
   'Tourism Johor': tourism,
   'Penang Travel Tips': tombPhoto,
+  'Libur': 'https://www.libur.com.my/singgah-taman-tanjung-ketapang-tempat-healing-orang-muar/',
+  'Koperasi Homestay Sarang Buaya': 'https://kosara.digikop.coop.my/?page_id=1941',
 };
 export const nearbyPhotoSource = (photo: string) => photoSources[photo] ?? commons(photo);
 export const nearbyPhotoCredit = (photo: string) => Object.hasOwn(photoSources, photo) ? photo : 'Wikimedia Commons';

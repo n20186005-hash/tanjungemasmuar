@@ -9,6 +9,7 @@ import { ui } from '../i18n/ui';
 import { rich } from '../lib/seo';
 import { nearby, mapSearch, nearbyIds, nearbyPhotoSource, nearbyPhotoCredit, type NearbyId } from '../content/nearby';
 import { coastalRouteId, coastalStops, optionalCoastalStops } from '../content/coastal-route';
+import { mapsCheckedOn, nearbyMaps } from '../data/nearby-maps';
 import { existingPlaceDetails } from '../data/existing-places';
 
 interface Props {
@@ -23,7 +24,11 @@ const existing = existingPlaceDetails[topicId];
 const isCoastalRoute = topicId === coastalRouteId;
 const getDestinationMap = (id: NearbyId) => {
   const stop = nearby[id];
-  return stop.map ?? mapSearch(`${stop.name.ms}, ${stop.address}`);
+  const listing = nearbyMaps[id];
+  const search = mapSearch(`${stop.name.ms}, ${stop.address}`);
+  if (listing?.url) return listing.url;
+  if (listing?.placeId) return search + '&query_place_id=' + encodeURIComponent(listing.placeId);
+  return stop.map ?? search;
 };
 const routeDirections = 'https://www.google.com/maps/dir/?' + new URLSearchParams({
   api: '1',
@@ -42,6 +47,14 @@ const routeLabels = {
   zh: { stops: '按顺序走这四站', extras: '可加游的地点', minutes: '分钟', hoursSource: '营业时间来源' },
 }[locale];
 const image = topicImage[topicId];
+const mapListing = destination ? nearbyMaps[topicId as NearbyId] : undefined;
+const rating = mapListing?.rating;
+const countFormat = new Intl.NumberFormat({ ms: 'ms-MY', en: 'en-MY', zh: 'zh-CN' }[locale]);
+const ratingCopy = {
+  ms: { reviews: 'ulasan', checked: 'Disemak' },
+  en: { reviews: 'reviews', checked: 'Checked' },
+  zh: { reviews: '条评价', checked: '查阅日期' },
+}[locale];
 const source = destination?.source ?? existing?.source;
 const details = {
   ms: { heading: 'Maklumat lawatan', source: 'Rujukan lokasi', operator: 'Pengurusan', directions: 'Arah perjalanan' },
@@ -63,7 +76,7 @@ const related = relatedIds.map((id) => ({
 
 <section class="topic-hero" aria-labelledby="topic-title">
   {image && <div class="topic-hero-media">
-    <img src={image} alt={c.card.title} width="2200" height="955" fetchpriority="high" />
+    <img src={image} alt={destination?.photoCaption?.[locale] ?? c.card.title} width="2200" height="955" fetchpriority="high" />
   </div>}
   <div class="shell topic-hero-content">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -99,6 +112,12 @@ const related = relatedIds.map((id) => ({
     <h2 id="local-details">{details.heading}</h2>
     {operator && <p><strong>{details.operator}</strong> · {operator}</p>}
     {existing?.arrival && <p><strong>{details.directions}</strong> · {existing.arrival[locale]}</p>}
+    {mapListing && <p>
+      <a href={mapUrl}>Google Maps</a>
+      {rating && <> · <strong>{rating.score.toFixed(1)}/5</strong> ({countFormat.format(rating.count)} {ratingCopy.reviews})</>}
+      {' · '}{ratingCopy.checked} <time datetime={mapsCheckedOn}>{mapsCheckedOn}</time>
+    </p>}
+    {destination?.photoCaption && <p>{destination.photoCaption[locale]}</p>}
     {existing?.rating && <p>{existing.rating[locale]}</p>}
     <div class="source-links">
       <a href={mapUrl} target="_blank" rel="noopener noreferrer">{t.heroCtaMap}</a>
