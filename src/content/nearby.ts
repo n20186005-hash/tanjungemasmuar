@@ -18,6 +18,7 @@ interface Destination {
   arrival: Languages;
   photo?: string;
   photoCaption?: Languages;
+  exteriorPhoto?: { image: string; source: string; caption: Languages };
   operator?: string;
   map?: string;
   hoursSource?: string;
@@ -257,6 +258,11 @@ const destinations = {
     name: words("Homestay Kampung Sarang Buaya", "Sarang Buaya Village Homestay", "沙让布亚村民宿接待中心"),
     address: 'Sarang Buaya Homestay Centre, Pos 55, 83600 Semerah, Johor',
     photo: 'Koperasi Homestay Sarang Buaya',
+    exteriorPhoto: {
+      image: '/images/nearby/kampung-sarang-buaya-exterior.webp',
+      source: 'https://www.google.com/maps/place/Homestay+Sg+Sarang+Buaya/@1.8928559,102.7745942,3a,123.1y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIC78rWPggE!2e10!3e12!7i732!8i342!4m10!3m9!1s0x31d1ad503a2663c1:0x7c48b9bd155f55e9!5m2!4m1!1i2!8m2!3d1.8930447!4d102.7743775!10e5!16s%2Fg%2F11w7mdjybk',
+      caption: words('Bahagian luar bangunan Homestay Sarang Buaya di Pos 55, daripada foto pengendali pada Ogos 2024.', 'Exterior of the Homestay Sarang Buaya building at Pos 55, photographed by the operator in August 2024.', '沙让布亚 Pos 55 民宿接待点的建筑外观，由运营方于 2024 年 8 月拍摄。'),
+    },
     photoCaption: words('Foto kumpulan daripada koperasi homestay Sarang Buaya', 'Group photograph from the Sarang Buaya Homestay cooperative', '沙让布亚民宿合作社发布的活动合照'),
     source: 'https://www.malaysia.travel/explore/kampung-sarang-buaya',
     visit: words("Tanya hos kampung tentang program gamelan atau membuat dodol yang tersedia untuk pelawat.", "Ask the village hosts about gamelan or dodol-making sessions available to visitors.", "向村里的接待方查询可参加的甘美兰或椰糖糕制作活动。"),
