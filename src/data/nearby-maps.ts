@@ -19,7 +19,7 @@ export const nearbyMaps: Partial<Record<NearbyId, MapsRecord>> = {
   'muar-art-gallery': { placeId: 'ChIJH1ZWWGq50TERNs5WvNjbTBg', rating: { score: 4.3, count: 491 } },
   'nan-hai-fei-lai': { placeId: 'ChIJzRckqAa50TERueJLpnpCy4Q', rating: { score: 4.0, count: 385 } },
   'sultan-abu-bakar-building': { placeId: 'ChIJVbMtgxq50TERkziSGRjONDA', rating: { score: 4.1, count: 14 } },
-  'muar-high-school': { placeId: 'ChIJgevVOcW50TERZRCTKtcM88c', ratingNotShown: true },
+  'muar-high-school': { placeId: 'ChIJjekuXxC50TERxnKQUp3xuA4', ratingNotShown: true },
   'sultan-ismail-bridge': { placeId: 'ChIJrchjaQS50TERzmBzeF9bADg', rating: { score: 4.5, count: 60 } },
   'maharani-public-market': { placeId: 'ChIJJ9k6G1-40TERhKaOMFb1Ff0', rating: { score: 4.0, count: 607 } },
   'maharani-square': { placeId: 'ChIJi1VZUQS50TER2hXcnfkiiII', rating: { score: 4.2, count: 97 } },

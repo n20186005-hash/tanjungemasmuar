@@ -112,11 +112,11 @@ const destinations = {
   },
   'muar-high-school': {
     name: words('Sekolah Tinggi Muar', 'Muar High School', '麻坡高级中学'),
-    address: 'Muar, Johor',
-    source: commons('Muar High School.jpg'),
+    address: 'Jalan Meriam, Taman Sri Tanjung, 84000 Muar, Johor',
+    source: 'https://www.mpmuar.gov.my/storage/app/media/Pelawat/senarai_sekolah_ppd_muar.pdf#page=39',
     photo: 'Muar High School.jpg',
     visit: words('Lihat bangunan sekolah dari luar sebagai sebahagian daripada perjalanan seni bina Muar. Elakkan waktu turun dan ambil murid.', 'View the school building from outside on an architecture walk. Avoid student drop-off and pick-up times.', '把学校外观纳入麻坡建筑散步路线。避开学生上下学的接送时段。'),
-    arrival: words('Cari “Sekolah Tinggi Muar” pada peta. Berhenti di kawasan awam dan beri ruang kepada pintu pagar sekolah.', 'Search for “Sekolah Tinggi Muar” on the map. Stay in public areas and leave the school gate clear.', '在地图上搜索“Sekolah Tinggi Muar”。停留在公共区域，给校门留出通行空间。'),
+    arrival: words('Tuju ke Sekolah Tinggi Muar (SMK Tinggi Muar) di Jalan Meriam. Berhenti di kawasan awam dan beri ruang kepada pintu pagar sekolah.', 'Go to Sekolah Tinggi Muar (SMK Tinggi Muar) on Jalan Meriam. Stay in public areas and leave the school gate clear.', '前往 Jalan Meriam 上的麻坡高级中学（Sekolah Tinggi Muar，亦称 SMK Tinggi Muar）。请停留在公共区域，给校门留出通行空间。'),
   },
   'sultan-ismail-bridge': {
     name: words('Jambatan Sultan Ismail', 'Sultan Ismail Bridge', '苏丹依斯迈大桥'),
