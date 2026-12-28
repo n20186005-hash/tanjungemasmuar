@@ -1,0 +1,110 @@
+---
+import type { Locale } from '../i18n/locales';
+import { googleAnalyticsId } from '../data/market';
+const { locale } = Astro.props as { locale: Locale };
+const [note, yes, no, enabled, disabled, temporary, failed] = {
+  ms: ['Google Analytics menggunakan kuki untuk mengukur lawatan hanya dengan izin anda. Pilihan disimpan dalam pelayar ini dan boleh diubah di sini.', 'Benarkan analitik', 'Matikan analitik', 'Analitik dihidupkan.', 'Analitik dimatikan.', 'Analitik dimatikan untuk tab ini sahaja. Pilihan lama mungkin masih tersimpan.', 'Analitik dimatikan pada halaman ini sahaja. Pilihan tidak dapat disimpan dan tetapan lama mungkin digunakan semula.'],
+  en: ['With your permission, Google Analytics uses cookies to measure visits. This browser remembers your choice. Change it here anytime.', 'Allow analytics', 'Turn off analytics', 'Analytics on.', 'Analytics off.', 'Off for this tab only. Your previous choice may still be saved.', 'Off on this page only. Your choice could not be saved and a previous setting may apply on reload.'],
+  zh: ['经你同意后，Google Analytics 才会使用 Cookie 统计访问量。选择保存在本浏览器，可随时在这里更改。', '允许统计', '关闭统计', '统计已开启。', '统计已关闭。', '仅在此标签页关闭，之前的设置可能仍然保留。', '仅在当前页面关闭。无法保存选择，刷新后可能恢复之前的设置。'],
+}[locale];
+---
+<div id="analytics" hidden>
+  <p>{note}</p>
+  <button type="button" data-yes>{yes}</button>
+  <button type="button" data-no>{no}</button>
+  <span role="status"></span>
+</div>
+<style>
+  #analytics { margin-top: 1rem; }
+  button { color: inherit; background: transparent; border: 1px solid currentColor; padding: 10px; border-radius: 8px; margin: 8px 8px 8px 0; cursor: pointer; }
+  button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+</style>
+<script is:inline define:vars={{ id: googleAnalyticsId, enabled, disabled, temporary, failed }}>
+  const flag = 'ga-disable-' + id;
+  window[flag] = true;
+  if (['https://tanjungemasmuar.com', 'https://www.tanjungemasmuar.com'].includes(location.origin)) {
+    const panel = document.getElementById('analytics');
+    const status = panel.querySelector('[role=status]');
+    const key = 'muar.analytics';
+    const veto = key + '.veto';
+    let blocked = false;
+    let loaded = false;
+    let warning = '';
+    function read(store, name) {
+      try { return window[store].getItem(name); } catch { return undefined; }
+    }
+    function save(store, name, value) {
+      try {
+        if (value === null) window[store].removeItem(name);
+        else window[store].setItem(name, value);
+        return read(store, name) === value;
+      } catch { return false; }
+    }
+    function clearCookies() {
+      try {
+        const paths = new Set(['/']);
+        let path = '';
+        for (const part of location.pathname.split('/').filter(Boolean)) {
+          path += '/' + part;
+          paths.add(path);
+          paths.add(path + '/');
+        }
+        for (const pair of document.cookie.split(';')) {
+          const name = pair.split('=')[0].trim();
+          if (name !== '_ga' && name !== '_ga_' + id.slice(2)) continue;
+          for (const p of paths) {
+            for (const domain of ['', '; Domain=tanjungemasmuar.com', '; Domain=' + location.hostname]) {
+              document.cookie = name + '=; Max-Age=0; Path=' + p + domain;
+            }
+          }
+        }
+      } catch {}
+    }
+    function sync() {
+      const on = !blocked && read('sessionStorage', veto) === null && read('localStorage', key) === 'yes';
+      window[flag] = !on;
+      status.textContent = warning || (on ? enabled : disabled);
+      if (!on) { clearCookies(); return; }
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      const sdk = document.createElement('script');
+      sdk.async = true;
+      sdk.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      sdk.onload = () => { if (window[flag]) clearCookies(); };
+      document.head.append(sdk);
+    }
+    function stop() {
+      window[flag] = true;
+      blocked = true;
+      clearCookies();
+      if (save('localStorage', key, 'no')) {
+        blocked = false;
+        warning = '';
+        save('sessionStorage', veto, null);
+      } else {
+        warning = save('sessionStorage', veto, 'no') ? temporary : failed;
+      }
+      sync();
+    }
+    panel.querySelector('[data-no]').onclick = stop;
+    panel.querySelector('[data-yes]').onclick = () => {
+      if (!save('localStorage', key, 'yes') || !save('sessionStorage', veto, null)) {
+        stop();
+        if (!warning) status.textContent = failed;
+        return;
+      }
+      blocked = false;
+      warning = '';
+      sync();
+    };
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    panel.hidden = false;
+    sync();
+  }
+</script>
+

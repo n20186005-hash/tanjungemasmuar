@@ -1,7 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { googleAnalyticsId, place } from '../data/market';
+import { place } from '../data/market';
 import { localeMeta, locales, localePath, type Locale } from '../i18n/locales';
 import '../styles/global.css';
 
@@ -71,13 +71,6 @@ const alternateLinks = [
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     {jsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>)}
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}></script>
-    <script is:inline define:vars={{ gaId: googleAnalyticsId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){window.dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaId);
-    </script>
   </head>
   <body id="atas">
     <SiteHeader locale={locale} slug={slug} variant={headerVariant} />

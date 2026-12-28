@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../i18n/locales';
+const { locale } = Astro.props as { locale: Locale };
+const url = 'https://www.trip.com/hotels/muar-hotel-detail-7629839/tanjung-villa/?Allianceid=7974128&SID=339303819&trip_sub1=&trip_sub3=D22813821';
+const [intro, action, disclosure] = {
+  ms: ['Masuk ke Taman Tanjung Emas adalah percuma. Jika mahu bermalam di Muar selepas makan malam, satu pilihan ialah Tanjung Villa.', 'Semak harga di Trip.com', 'Kami mungkin menerima komisen jika anda menempah penginapan melalui pautan ini.'],
+  en: ['Entry to Tanjung Emas Park is free. If you plan to stay in Muar between days one and two, Tanjung Villa is one option.', 'Check rates on Trip.com', 'We may earn a commission if you book a stay through this link.'],
+  zh: ['Tanjung Emas 公园免费入园。如果第一天晚餐后想在麻坡住一晚，第二天再逛老城，可考虑 Tanjung Villa。', '在 Trip.com 查看房价', '通过此链接预订住宿，我们可能获得佣金。'],
+}[locale];
+---
+<div class="stay">
+  <p>{intro}</p>
+  <p><strong>Tanjung Villa Muar</strong><br />222 Jalan Meriam, Taman Sri Tanjung, Muar</p>
+  <a href={url} rel="sponsored noopener noreferrer" target="_blank">{action}</a>
+  <p>{disclosure}</p>
+</div>
+<style>
+  .stay { margin-top: 1.25rem; border-top: 1px solid #c4d6d4; padding-top: 1rem; }
+  .stay a {
+    display: flex; align-items: center; justify-content: center;
+    width: min(100%, 320px); min-height: 64px; margin: 14px 0 8px;
+    padding: 8px; text-align: center; background: #075347; color: white;
+    border-radius: 12px; font-size: 18px; font-weight: 700; text-decoration: none;
+  }
+  .stay a:hover { background: #0e2e3b; }
+  .stay a:focus-visible { outline: 3px solid #0e2e3b; outline-offset: 4px; }
+  @media (max-width: 640px) { .stay a { width: 100%; } }
+</style>
+

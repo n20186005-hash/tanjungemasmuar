@@ -1,4 +1,5 @@
 ---
+import WeekendStay from './WeekendStay.astro';
 import VerifiedFacts from './VerifiedFacts.astro';
 import { checks } from '../data/checks';
 import { images, links, place } from '../data/market';
@@ -171,11 +172,12 @@ const related = relatedIds.map((id) => ({
 
 <section class="section section--tight" id="isi">
   <div class="shell topic-blocks">
-    {c.blocks.map((block) => (
+    {c.blocks.map((block, index) => (
       <article class="info-card topic-block">
         <h2>{block.heading}</h2>
         {block.paragraphs && block.paragraphs.map((paragraph) => <p set:html={rich(paragraph)}></p>)}
         {block.bullets && <ul>{block.bullets.map((bullet) => <li set:html={rich(bullet)}></li>)}</ul>}
+        {topicId === 'muar-weekend-itinerary' && index === 0 && <WeekendStay locale={locale} />}
         {block.callout && <div class="callout">{block.callout}</div>}
       </article>
     ))}
