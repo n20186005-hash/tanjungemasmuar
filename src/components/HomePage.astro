@@ -249,6 +249,7 @@ const credit = (caption: string) => `${caption} · ${t.photoPrefix} ${photoCredi
   <div class="shell">
     <span class="section-kicker">{t.topicsKicker}</span>
     <h2 class="heading">{t.topicsHeading}</h2>
+    <p><a class="btn btn--gold" style="min-height:48px;white-space:normal" href={localePath(locale, 'muar-travel-map')}>{({ms:'Peta Muar · 5 laluan',en:'Muar map · 5 routes',zh:'麻坡地图 · 五条路线'})[locale]}</a></p>
     <div class="topic-grid">
       {topicCards.map((card) => (
         <a class="topic-card" href={card.href} id={card.id === nearbyIds[0] ? 'tarikan-berdekatan' : undefined}>

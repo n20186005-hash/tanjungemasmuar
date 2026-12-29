@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, localePath, type Locale } from '../../i18n/locales';
+import { routes, copy } from '../../content/muar-map';
+
+export function getStaticPaths() {
+  return locales.map(locale => ({
+    params: { prefix: locale === 'ms' ? undefined : locale },
+    props: { locale }
+  }));
+}
+const locale: Locale = Astro.props.locale;
+const n = locales.indexOf(locale);
+const t = copy.map(row => row[n]);
+const lines = [
+  'M183 99 Q162 77 140 100 L97 118',
+  'M79 179 Q99 237 144 262 L158 296',
+  'M158 296 Q166 353 199 373 L284 396',
+  'M79 139 Q51 124 62 105 L90 89',
+  'M204 130 Q265 125 301 89 L352 52'
+];
+const pins = [[183,99],[79,179],[158,296],[79,139],[204,130]];
+const labels: [number,number,string][] = [[117,64,'Muar'],[276,42,'Pagoh'],[22,223,'Ketapang'],[160,251,'Parit Kassim'],[182,302,'Leka'],[216,358,'Seri Menanti'],[220,431,'Sungai Balang'],[12,163,'Tanjung Emas']];
+---
+<BaseLayout locale={locale} title={t[1]} description={t[2]} slug="muar-travel-map" headerVariant="solid">
+  <article class="shell guide">
+    <div class="intro">
+      <div>
+        <span class="section-kicker">Johor · Malaysia</span>
+        <h1 class="heading">{t[0]}</h1>
+        <p>{t[3]}</p>
+        <nav aria-label={t[4]}>
+          {routes.map((r,i) => <a href={'#r'+i} style={{borderColor:r.color}}>
+            <strong>{i+1} · {r.name[n]}</strong><span>{r.hours} {t[5]}</span>
+          </a>)}
+        </nav>
+      </div>
+      <figure>
+        <svg viewBox="0 0 390 456" width="390" height="456" role="img" aria-label={t[4]+' — '+routes.map((r,i)=>(i+1)+' '+r.name[n]).join(', ')}>
+          <rect width="390" height="456" fill="#f9f2dd"/>
+          <path d="M0 100 Q70 155 103 250 T243 480 L0 480Z" fill="#b4deda" stroke="#b4deda" stroke-width="14"/>
+          <path d="M0 99 Q125 65 190 67 T393 15" stroke="#b4deda" stroke-width="14" fill="none"/>
+          <path d="M30 56V20l-7 13h14L30 20" stroke="#143744" fill="#143744" stroke-width="2"/>
+          <text x="23" y="77">N</text>
+          {lines.map((d,i)=><g>
+            <path d={d} stroke={routes[i].color} fill="none" stroke-width="5" stroke-dasharray="7 5"/>
+            <circle cx={pins[i][0]} cy={pins[i][1]} r="14" fill={routes[i].color}/>
+            <text x={pins[i][0]} y={pins[i][1]+6} text-anchor="middle" fill="white">{i+1}</text>
+          </g>)}
+          {labels.map(([x,y,label])=><text x={x} y={y}>{label}</text>)}
+        </svg>
+        <figcaption>{t[4]}</figcaption>
+      </figure>
+    </div>
+    {routes.map((r,i)=><section id={'r'+i} style={{borderColor:r.color}}>
+      <h2>{i+1} · {r.name[n]} · {r.hours} {t[5]}</h2>
+      <p>{r.lead[n]}</p>
+      <ol>
+        {r.stops.map((s,j)=><li>
+          <a href={localePath(locale,s.slug)}>{j+1}. {s.name}</a>
+          <b>{s.trip==='0' ? t[6] : [t[i===0||i===3?7:8],s.trip,t[10]].join(' ')} · {t[9]} {s.stay} {t[10]}</b>
+          <p>{s.note[n]}</p>
+        </li>)}
+      </ol>
+    </section>)}
+    <section><h2>{t[11]}</h2><p>{t[12]}</p></section>
+    <section><h2>{t[13]}</h2>
+      {[14,16,18,20].map(k=><details><summary>{t[k]}</summary><p>{t[k+1]}</p></details>)}
+    </section>
+    <section><h2>{t[22]}</h2>
+      <a href="https://tourismjohor.my/wp-content/uploads/2025/10/MUAR.pdf">{t[23]} · Tourism Johor</a>
+      <a href="https://mpmuar.gov.my/pelawat/destinasi-menarik">{t[24]}</a>
+      <a href="https://visitjohor2026.my/listing/laman-bakau-parit-kassim/">Laman Bakau Parit Kassim</a>
+      <a href="https://www.malaysia.gov.my/en/topics/mers-999-emergency-line">{t[25]} · 999</a>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+.guide{padding-block:3rem;line-height:1.65;overflow-wrap:anywhere;max-width:1100px}
+.intro,ol{display:grid;gap:1rem;align-items:center}
+figure,ol{margin:0;padding:0}
+figure{text-align:center}
+svg{max-width:100%;height:auto;border-radius:1.4rem;font:bold 18px system-ui}
+section{padding-block:1.65rem;border-top:4px solid #123c49;margin-top:2rem;scroll-margin-top:6rem}
+h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.25}
+ol{list-style:none;margin-top:1rem;align-items:stretch}
+li{background:#f2f6f3;padding:1rem;border-radius:1rem}
+a,summary{color:#10524c;display:block;padding:12px 0;min-height:48px;font-weight:750;text-decoration:underline;cursor:pointer}
+summary{display:list-item}
+nav a{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;text-decoration:none;padding-inline:.8rem;border-left:6px solid;margin-block:.45rem;background:#f4f5ee}
+a:hover,summary:hover{background:#fff0cb}
+:is(a,summary):focus-visible{outline:3px solid #134b90;outline-offset:2px}
+b{font-size:.92rem}
+p{margin-block:.7rem}
+@media(min-width:850px){.intro{grid-template-columns:1.2fr 1fr}ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
